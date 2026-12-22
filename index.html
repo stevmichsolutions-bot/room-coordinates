@@ -16,6 +16,7 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;min-he
 .main{width:100%;margin-top:18px;min-height:56px;background:var(--act);color:var(--on);border-color:var(--act)}
 button:disabled{opacity:.5}:focus-visible{outline:3px solid #6f7fd8;outline-offset:2px}
 #names button{min-height:44px;padding:6px 12px}#names button[aria-pressed=true]{background:var(--act);color:var(--on)}
+.wide{width:100%;margin-top:10px}textarea{width:100%;margin-top:10px;font:14px/1.4 monospace;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mut{color:var(--mut)}.small{font-size:14px}
 #live{background:var(--soft);border-radius:8px;padding:16px;margin-top:18px}#acc{font-size:32px;font-weight:700;line-height:1.1}
 progress{width:100%;height:8px;accent-color:var(--act)}
@@ -37,7 +38,9 @@ summary::-webkit-details-marker{display:none}summary b{overflow-wrap:anywhere}su
 <p id="msg" role="status"></p>
 <h2 id="count">Saved rooms</h2>
 <div id="list"></div>
-<button id="send" class="main" hidden>Send the file</button>
-<p id="kept" class="mut small" hidden>The rooms are only on this phone until you send the file.</p>
+<button id="copy" class="main" hidden>Copy the positions</button>
+<textarea id="words" rows="6" readonly hidden aria-label="The positions"></textarea>
+<button id="send" class="wide" hidden>Send the file</button>
+<p id="kept" class="mut small" hidden>The rooms are only on this phone until you copy them or send the file.</p>
 </main>
 <script src="app.js"></script></body></html>
