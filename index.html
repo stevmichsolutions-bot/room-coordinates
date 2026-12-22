@@ -11,8 +11,7 @@ header>div,main{max-width:640px;margin:auto}main{padding:20px 16px 48px}
 h1{font-size:24px;line-height:1.2;margin:0}h2{font-size:20px;margin:32px 0 4px}h3{font-size:16px;margin:20px 0 0}
 p{margin:6px 0}header p{color:#d6dbf3}
 label{display:block;font-weight:600;margin-top:14px}
-input,select{width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+input{width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;font:inherit;font-weight:600;line-height:1.2;color:var(--act);background:none;border:1px solid var(--line);border-radius:6px;text-decoration:none;cursor:pointer}
 .main{width:100%;margin-top:18px;min-height:56px;background:var(--act);color:var(--on);border-color:var(--act)}
 button:disabled{opacity:.5}:focus-visible{outline:3px solid #6f7fd8;outline-offset:2px}
@@ -25,23 +24,18 @@ details{border-bottom:1px solid var(--line)}summary{display:flex;justify-content
 summary::-webkit-details-marker{display:none}summary b{overflow-wrap:anywhere}summary span{flex:none;font-size:14px}details>div{padding:0 0 16px}
 .num{font-variant-numeric:tabular-nums;user-select:all}[hidden]{display:none!important}
 </style></head><body>
-<header><div><h1>Room Coordinates</h1><p>Stand in the middle of a room and take its position.</p></div></header>
+<header><div><h1>Room Coordinates</h1><p>Stand in the middle of the room and type its name.</p></div></header>
 <main>
 <form id="form" autocomplete="off">
- <p id="again" class="fair" hidden></p>
- <label for="room">Room name</label><input id="room" required maxlength="80" placeholder="For example PBL Room 3">
- <div class="two"><div><label for="building">Building</label><input id="building" maxlength="80" list="buildings"><datalist id="buildings"></datalist></div>
- <div><label for="floor">Floor</label><select id="floor"><option>Ground<option>1st<option>2nd<option>3rd<option>4th<option>5th<option>Basement<option>Outside</select></div></div>
- <label for="note">Note (you can leave it empty)</label><input id="note" maxlength="200">
+ <label for="room">Room name</label><input id="room" required maxlength="80" placeholder="For example Room A">
  <button class="main" id="take">Take the position</button>
 </form>
-<div id="live" hidden><div id="acc" aria-live="polite">Looking…</div><p id="tip">Stand still and hold the phone up.</p><progress id="bar" max="20" value="0"></progress>
- <div class="row"><button id="save" disabled>Save this room</button><button id="stop">Cancel</button></div></div>
+<div id="live" hidden><div id="acc" aria-live="polite">Looking…</div><p id="tip"></p><progress id="bar" max="20" value="0"></progress>
+ <div class="row"><button id="save" hidden>Save it anyway</button><button id="stop">Cancel</button></div></div>
 <p id="msg" role="status"></p>
-<h2 id="count">Saved rooms</h2><p class="mut small">The rooms are kept on this phone only. Send yourself the file when you finish.</p>
-<div class="row"><button id="send" class="need">Send the file</button><button id="down" class="need">Download for Excel</button></div>
-<input id="find" type="search" aria-label="Find a room" placeholder="Find a room" style="margin-top:14px" hidden>
+<h2 id="count">Saved rooms</h2>
 <div id="list"></div>
-<details style="margin-top:28px"><summary><b>Put a file back</b></summary><div><p class="small">Use this to bring rooms from another phone, or from a file you downloaded before. Rooms already here are not removed.</p><input id="file" type="file" accept=".csv,text/csv" aria-label="Choose the file"></div></details>
+<button id="send" class="main" hidden>Send the file</button>
+<p id="kept" class="mut small" hidden>The rooms are only on this phone until you send the file.</p>
 </main>
 <script src="app.js"></script></body></html>
