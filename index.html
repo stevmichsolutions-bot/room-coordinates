@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Coordinates</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1f2a5a">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11152a);--soft:light-dark(#eef0f7,#1c2240);--ink:light-dark(#161a2e,#eceef8);--mut:light-dark(#555b75,#a9b0cd);--line:light-dark(#c9cde0,#39416a);--navy:#1f2a5a;--act:light-dark(#1f2a5a,#c3cbf5);--on:light-dark(#fff,#11152a);--good:light-dark(#176b3a,#7fd6a0);--fair:light-dark(#8a5200,#f0bd6a);--bad:light-dark(#a8201a,#ff9c94)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px}
+header>div,main{max-width:640px;margin:auto}main{padding:20px 16px 48px}
+h1{font-size:24px;line-height:1.2;margin:0}h2{font-size:20px;margin:32px 0 4px}h3{font-size:16px;margin:20px 0 0}
+p{margin:6px 0}header p{color:#d6dbf3}
+label{display:block;font-weight:600;margin-top:14px}
+input,select{width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;font:inherit;font-weight:600;line-height:1.2;color:var(--act);background:none;border:1px solid var(--line);border-radius:6px;text-decoration:none;cursor:pointer}
+.main{width:100%;margin-top:18px;min-height:56px;background:var(--act);color:var(--on);border-color:var(--act)}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid #6f7fd8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mut{color:var(--mut)}.small{font-size:14px}
+#live{background:var(--soft);border-radius:8px;padding:16px;margin-top:18px}#acc{font-size:32px;font-weight:700;line-height:1.1}
+progress{width:100%;height:8px;accent-color:var(--act)}
+.good{color:var(--good)}.fair{color:var(--fair)}.bad{color:var(--bad)}
+#msg{margin-top:14px;font-weight:600}#msg:empty{display:none}
+details{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;cursor:pointer;list-style:none;padding:6px 0}
+summary::-webkit-details-marker{display:none}summary b{overflow-wrap:anywhere}summary span{flex:none;font-size:14px}details>div{padding:0 0 16px}
+.num{font-variant-numeric:tabular-nums;user-select:all}[hidden]{display:none!important}
+</style></head><body>
+<header><div><h1>Room Coordinates</h1><p>Stand in the middle of a room and take its position.</p></div></header>
+<main>
+<form id="form" autocomplete="off">
+ <p id="again" class="fair" hidden></p>
+ <label for="room">Room name</label><input id="room" required maxlength="80" placeholder="For example PBL Room 3">
+ <div class="two"><div><label for="building">Building</label><input id="building" maxlength="80" list="buildings"><datalist id="buildings"></datalist></div>
+ <div><label for="floor">Floor</label><select id="floor"><option>Ground<option>1st<option>2nd<option>3rd<option>4th<option>5th<option>Basement<option>Outside</select></div></div>
+ <label for="note">Note (you can leave it empty)</label><input id="note" maxlength="200">
+ <button class="main" id="take">Take the position</button>
+</form>
+<div id="live" hidden><div id="acc" aria-live="polite">Looking…</div><p id="tip">Stand still and hold the phone up.</p><progress id="bar" max="20" value="0"></progress>
+ <div class="row"><button id="save" disabled>Save this room</button><button id="stop">Cancel</button></div></div>
+<p id="msg" role="status"></p>
+<h2 id="count">Saved rooms</h2><p class="mut small">The rooms are kept on this phone only. Send yourself the file when you finish.</p>
+<div class="row"><button id="send" class="need">Send the file</button><button id="down" class="need">Download for Excel</button></div>
+<input id="find" type="search" aria-label="Find a room" placeholder="Find a room" style="margin-top:14px" hidden>
+<div id="list"></div>
+<details style="margin-top:28px"><summary><b>Put a file back</b></summary><div><p class="small">Use this to bring rooms from another phone, or from a file you downloaded before. Rooms already here are not removed.</p><input id="file" type="file" accept=".csv,text/csv" aria-label="Choose the file"></div></details>
+</main>
+<script src="app.js"></script></body></html>
